@@ -7,57 +7,56 @@ import AnimatedTitle from "./AnimatedTitle";
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
-  useGSAP(() => {
-    const clipAnimation = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#clip",
-        start: "center center",
-        end: "+=800 center",
-        scrub: 0.5,
-        pin: true,
-        pinSpacing: true,
-      },
+    useGSAP(() => {
+        const clipAnimation = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#clip",
+                start: "center center",
+                end: "+=800 center",
+                scrub: 0.5,
+                pin: true,
+                pinSpacing: true,
+            },
+        });
+
+        clipAnimation.to(".mask-clip-path", {
+            width: "100vw",
+            height: "100vh",
+            borderRadius: 0,
+        });
     });
 
-    clipAnimation.to(".mask-clip-path", {
-      width: "100vw",
-      height: "100vh",
-      borderRadius: 0,
-    });
-  });
+    return (
+        <div id="about" className="min-h-screen w-screen">
+            <div className="relative mb-8 mt-36 flex flex-col items-center gap-5">
+                <p className="font-general text-sm uppercase md:text-[10px]">
+                    Welcome to Splendid African Hair Braiding
+                </p>
 
-  return (
-    <div id="about" className="min-h-screen w-screen">
-      <div className="relative mb-8 mt-36 flex flex-col items-center gap-5">
-        <p className="font-general text-sm uppercase md:text-[10px]">
-          Welcome to Zentry
-        </p>
+                <AnimatedTitle
+                    title="Experience <b>A</b>uthentic African <br /> Braiding <b>A</b>rtistry"
+                    containerClass="mt-5 !text-black text-center"
+                />
 
-        <AnimatedTitle
-          title="Disc<b>o</b>ver the world's <br /> largest shared <b>a</b>dventure"
-          containerClass="mt-5 !text-black text-center"
-        />
+                <div className="about-subtext">
+                    <p>Transform your look with expert braiding in Waukegan, IL</p>
+                    <p className="text-gray-500">
+                        Splendid African Hair Braiding offers stunning protective styles, from knotless braids to faux locs, with hair included and 10% off Monday through Thursday
+                    </p>
+                </div>
+            </div>
 
-        <div className="about-subtext">
-          <p>The Game of Games begins—your life, now an epic MMORPG</p>
-          <p className="text-gray-500">
-            Zentry unites every player from countless games and platforms, both
-            digital and physical, into a unified Play Economy
-          </p>
+            <div className="h-dvh w-screen" id="clip">
+                <div className="mask-clip-path about-image">
+                    <img
+                        src="img/about.png"
+                        alt="Splendid African Hair Braiding Salon"
+                        className="absolute left-0 top-0 size-full object-cover"
+                    />
+                </div>
+            </div>
         </div>
-      </div>
-
-      <div className="h-dvh w-screen" id="clip">
-        <div className="mask-clip-path about-image">
-          <img
-            src="img/about.webp"
-            alt="Background"
-            className="absolute left-0 top-0 size-full object-cover"
-          />
-        </div>
-      </div>
-    </div>
-  );
+    );
 };
 
 export default About;
